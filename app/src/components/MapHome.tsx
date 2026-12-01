@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import { View, Text, Pressable, Switch, StyleSheet } from 'react-native';
+import { View, Text, Pressable, Switch, StyleSheet, Platform } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import MapView, { Marker } from 'react-native-maps';
+import MapView, { Marker } from '@/components/VenueMap';
 import { supabase } from '@/lib/supabase';
 import { colors } from '@/lib/theme';
 import PeopleHere from '@/components/PeopleHere';
@@ -45,7 +45,8 @@ export default function MapHome({ userId }: { userId: string }) {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const [pinsVersion, setPinsVersion] = useState(0);
-  const [showList, setShowList] = useState(false);
+  // the web build has no map tiles, so it opens on the venue list
+  const [showList, setShowList] = useState(Platform.OS === 'web');
   const [match, setMatch] = useState<Match | null>(null);
   const [showMatchScreen, setShowMatchScreen] = useState(false);
   const [showChat, setShowChat] = useState(false);
