@@ -5,7 +5,7 @@ All notable changes. Format: [Keep a Changelog](https://keepachangelog.com/); ve
 ## [1.0.0] — Milestone 3 (2026-11-30)
 
 ### Added
-- **Public deployment:** web build live at https://mbaizhakyp.github.io/beer-chat/; the web version opens on the venue list (the map is native-only).
+- **Public deployment:** web build live at https://arcce9.github.io/BeerChat/ (mirror: https://mbaizhakyp.github.io/beer-chat/); the web version opens on the venue list (the map is native-only).
 - **CD:** `.github/workflows/deploy.yml` tests, builds and deploys on every push to `main`.
 - **Containers:** `app/Dockerfile` (Node build → nginx) and `docker-compose.yml` (`docker compose up --build` → http://localhost:8080).
 - Web E2E flow (`e2e/03-web.yaml`) run against the container and the live URL; test for the web map stub (55 unit tests).

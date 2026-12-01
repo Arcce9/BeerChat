@@ -2,7 +2,7 @@
 
 > Real-time, location-aware social presence app for spontaneous in-person meetups at local venues.
 
-**v1.0 (Milestone 3): deployed.** 🎬 [Video walkthrough (1 min 32 s, narrated)](https://github.com/Arcce9/BeerChat/releases/download/v1.0/BeerChat-demo.mp4) · Live web app: **https://mbaizhakyp.github.io/beer-chat/** (sign in with a demo account below; the web build uses the venue list instead of the map). Every push to `main` is tested and deployed automatically, and `docker compose up --build` runs the app locally. The iOS app runs from the same code in Expo Go. Core loop: sign up → profile → pin a venue → check in → discover people (ranked by shared interests) → mutual "open to meet" → 1-on-1 chat that expires after 6 hours. Changes: [CHANGELOG.md](CHANGELOG.md).
+**v1.0 (Milestone 3): deployed.** 🎬 [Video walkthrough (1 min 32 s, narrated)](https://github.com/Arcce9/BeerChat/releases/download/v1.0/BeerChat-demo.mp4) · Live web app: **https://arcce9.github.io/BeerChat/** (sign in with a demo account below; the web build uses the venue list instead of the map). Every push to `main` is tested and deployed automatically, and `docker compose up --build` runs the app locally. The iOS app runs from the same code in Expo Go. Core loop: sign up → profile → pin a venue → check in → discover people (ranked by shared interests) → mutual "open to meet" → 1-on-1 chat that expires after 6 hours. Changes: [CHANGELOG.md](CHANGELOG.md).
 
 ---
 
@@ -46,7 +46,7 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) (system context) and [docs/DESI
 No Apple developer account is needed; the app runs in the free **Expo Go** client inside the iOS Simulator (or on a physical iPhone with the Expo Go app, on the same Wi-Fi).
 
 ### Quickest: the live app or Docker
-- **Live:** https://mbaizhakyp.github.io/beer-chat/ — nothing to install.
+- **Live:** https://arcce9.github.io/BeerChat/ — nothing to install (mirror: https://mbaizhakyp.github.io/beer-chat/).
 - **Docker:** `git clone git@github.com:Arcce9/BeerChat.git && cd BeerChat && docker compose up --build`, then open http://localhost:8080. (Web build; uses the hosted backend.)
 - **iOS (full app with map):** follow steps 1–4 below.
 
@@ -149,7 +149,6 @@ Per-milestone contributions are tracked with git tags (`git shortlog -sn milesto
 - The web build has no map (the map library is native-only); it opens on the venue list. The iOS app has the full map.
 - iOS verified on three screen sizes; Android not verified.
 - Check-in is self-declared (no geofence); presence uses Supabase Realtime (the planned Socket.io service and embedding-based ranking were not built).
-- The live site is served from `mbaizhakyp/beer-chat` until the official repo's owner enables GitHub Pages; `main` is not yet branch-protected.
 - Free-tier Supabase pauses after ~1 week idle; one integration test is intermittently flaky (network timing).
 
 ## Team & Milestone 3 Contributions
