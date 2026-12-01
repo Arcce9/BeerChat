@@ -2,6 +2,18 @@
 
 All notable changes. Format: [Keep a Changelog](https://keepachangelog.com/); versions: [SemVer](https://semver.org/).
 
+## [1.0.0] — Milestone 3 (2026-11-30)
+
+### Added
+- **Public deployment:** web build live at https://mbaizhakyp.github.io/beer-chat/; the web version opens on the venue list (the map is native-only).
+- **CD:** `.github/workflows/deploy.yml` tests, builds and deploys on every push to `main`.
+- **Containers:** `app/Dockerfile` (Node build → nginx) and `docker-compose.yml` (`docker compose up --build` → http://localhost:8080).
+- Web E2E flow (`e2e/03-web.yaml`) run against the container and the live URL; test for the web map stub (55 unit tests).
+- Docs: metrics report, AI-assisted workflow record, risk register and maintenance plan, retrospective, final report.
+
+### Not built (dropped from the plan)
+- Socket.io presence service, embedding-based ranking, geofenced check-in.
+
 ## [0.2.0] — Milestone 2 (2026-11-01)
 
 ### Added

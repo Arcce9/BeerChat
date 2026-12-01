@@ -2,7 +2,7 @@
 
 > Real-time, location-aware social presence app for spontaneous in-person meetups at local venues.
 
-**Milestone 2 status: tested, hardened, expanded.** The core loop (sign up → profile → pin a venue → check in → discover people → mutual "open to meet" → 1-on-1 chat) now also ranks people by shared interests (BC-08) and expires chats after 6 hours (BC-10). It ships with 54 unit/component tests, 30 integration tests against the live backend, 2 end-to-end UI flows, CI on every pull request, and three security fixes (see [docs/SECURITY.md](docs/SECURITY.md)). Changes: [CHANGELOG.md](CHANGELOG.md).
+**v1.0 (Milestone 3): deployed.** Live web app: **https://mbaizhakyp.github.io/beer-chat/** (sign in with a demo account below; the web build uses the venue list instead of the map). Every push to `main` is tested and deployed automatically, and `docker compose up --build` runs the app locally. The iOS app runs from the same code in Expo Go. Core loop: sign up → profile → pin a venue → check in → discover people (ranked by shared interests) → mutual "open to meet" → 1-on-1 chat that expires after 6 hours. Changes: [CHANGELOG.md](CHANGELOG.md).
 
 ---
 
@@ -21,6 +21,8 @@ Going out to local bars and social spots often leaves people feeling disconnecte
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) (system context) and [docs/DESIGN-M1.md](docs/DESIGN-M1.md) (Milestone 1 design: analysis model, module boundaries, API contract, design patterns).
 
 ## Project Documents
+
+- [Milestone 3 final report (PDF)](docs/Milestone-3-Report.pdf) — **final submission** · [Metrics](docs/METRICS.md) · [AI-assisted workflow record](docs/AI-WORKFLOW.md) · [Risk register & maintenance plan](docs/RISKS-MAINTENANCE.md) · [Retrospective](docs/RETROSPECTIVE.md)
 
 - [Project proposal (PDF)](docs/proposal.pdf) — Milestone 0
 - [Milestone 2 report (PDF)](docs/Milestone-2-Report.pdf) — **this milestone's submission document** · [Milestone 1 report](docs/Milestone-1-Report.pdf)
@@ -42,6 +44,11 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) (system context) and [docs/DESI
 | npm | comes with Node | — |
 
 No Apple developer account is needed; the app runs in the free **Expo Go** client inside the iOS Simulator (or on a physical iPhone with the Expo Go app, on the same Wi-Fi).
+
+### Quickest: the live app or Docker
+- **Live:** https://mbaizhakyp.github.io/beer-chat/ — nothing to install.
+- **Docker:** `git clone git@github.com:Arcce9/BeerChat.git && cd BeerChat && docker compose up --build`, then open http://localhost:8080. (Web build; uses the hosted backend.)
+- **iOS (full app with map):** follow steps 1–4 below.
 
 ### 1. Install dependencies
 ```bash
@@ -90,7 +97,7 @@ npx expo lint              # ESLint
 npm test                   # 54 unit + component tests
 npm run test:coverage      # same, with coverage report (app/coverage/index.html) and enforced thresholds
 npm run test:integration   # 30 tests against the live Supabase project (needs network)
-npm run e2e                # Maestro UI flows (needs `brew install maestro`, Expo running, `npm run seed:demo`)
+npm run e2e                # Maestro iOS UI flows; e2e/03-web.yaml tests the web build (needs `brew install maestro`, Expo running, `npm run seed:demo`)
 ```
 CI runs typecheck, lint and unit tests with coverage on every pull request ([.github/workflows/ci.yml](.github/workflows/ci.yml)).
 
@@ -114,8 +121,9 @@ Short version — the full script with expected results is in [docs/VERIFICATION
 - [x] Step 4: Matching Engine: Mutual double opt-in ("Open to meet?"), hidden interest until mutual match, withdrawal dissolves the match live.
 - [x] Step 5: Ephemeral Chat: Live 1-on-1 messaging inside confirmed matches via Supabase Realtime; messages are deleted when the match is withdrawn.
 - [x] **M2:** BC-08 shared-interest ranking · BC-10 6-hour chat expiry · security hardening (SEC-1…3) · unit/integration/E2E tests · CI
-- [ ] Step 6: Live Presence Service: Node.js + Socket.io server integration. *(moved to Milestone 3 — it is a deployed service)*
-- [ ] Step 7: Smart Suggestions: OpenAI vector embedding search (pgvector) upgrading BC-08's ranking. *(Milestone 3)*
+- [x] **M3:** public web deployment with CD, Docker image + compose, metrics, AI-workflow record, risk register, retrospective — `v1.0`
+- [ ] Step 6: Live Presence Service: Node.js + Socket.io server — not built (Supabase Realtime covers presence)
+- [ ] Step 7: Smart Suggestions: OpenAI embedding ranking — not built (BC-08 ranks by exact shared interests)
 
 ## Privacy & Safety Principles
 - **Venue-Level Resolution Only:** exact GPS coordinates are never stored or transmitted.
@@ -137,7 +145,19 @@ Short version — the full script with expected results is in [docs/VERIFICATION
 
 Per-milestone contributions are tracked with git tags (`git shortlog -sn milestone-1..milestone-2`).
 
+## Known limitations (v1.0)
+- The web build has no map (the map library is native-only); it opens on the venue list. The iOS app has the full map.
+- iOS verified on three screen sizes; Android not verified.
+- Check-in is self-declared (no geofence); presence uses Supabase Realtime (the planned Socket.io service and embedding-based ranking were not built).
+- The live site is served from `mbaizhakyp/beer-chat` until the official repo's owner enables GitHub Pages; `main` is not yet branch-protected.
+- Free-tier Supabase pauses after ~1 week idle; one integration test is intermittently flaky (network timing).
+
+## Team & Milestone 3 Contributions
+- **Margulan Baizhakyp** (mbaizhakyp@crimson.ua.edu): With a disclosed AI-assisted workflow (Claude Code), built the Milestone 3 deployment: the web build, the Docker image and compose setup, the CD pipeline to GitHub Pages and the live site, the web E2E test, and the metrics, AI-workflow record, risk/maintenance, retrospective documents and final report.
+- **Arda Alici** (aalici@crimson.ua.edu): _To be written by Arda (e.g. enabling branch protection and Pages on the official repo, review of PR #5/#6, demo)._
+- **Karthik Gaur** (kgaur@crimson.ua.edu): _To be written by Karthik._
+
 ## License & Course Information
 This repository is developed for CS 415/515: Software Engineering.
 
-Git Tag Submissions: `milestone-0`, `milestone-1`, `milestone-2` · Releases: `v0.1.0` (M1), `v0.2.0` (M2)
+Git Tag Submissions: `milestone-0`, `milestone-1`, `milestone-2`, `milestone-3` · Releases: `v0.1.0` (M1), `v0.2.0` (M2), `v1.0` (M3, final)
