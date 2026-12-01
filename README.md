@@ -2,7 +2,7 @@
 
 > Real-time, location-aware social presence app for spontaneous in-person meetups at local venues.
 
-**v1.0 (Milestone 3): deployed.** Live web app: **https://mbaizhakyp.github.io/beer-chat/** (sign in with a demo account below; the web build uses the venue list instead of the map). Every push to `main` is tested and deployed automatically, and `docker compose up --build` runs the app locally. The iOS app runs from the same code in Expo Go. Core loop: sign up → profile → pin a venue → check in → discover people (ranked by shared interests) → mutual "open to meet" → 1-on-1 chat that expires after 6 hours. Changes: [CHANGELOG.md](CHANGELOG.md).
+**v1.0 (Milestone 3): deployed.** 🎬 [Demo video (1 min 40 s)](https://github.com/Arcce9/BeerChat/releases/download/v1.0/BeerChat-demo.mp4) · Live web app: **https://mbaizhakyp.github.io/beer-chat/** (sign in with a demo account below; the web build uses the venue list instead of the map). Every push to `main` is tested and deployed automatically, and `docker compose up --build` runs the app locally. The iOS app runs from the same code in Expo Go. Core loop: sign up → profile → pin a venue → check in → discover people (ranked by shared interests) → mutual "open to meet" → 1-on-1 chat that expires after 6 hours. Changes: [CHANGELOG.md](CHANGELOG.md).
 
 ---
 
