@@ -153,7 +153,7 @@ Per-milestone contributions are tracked with git tags (`git shortlog -sn milesto
 
 ## Team & Milestone 3 Contributions
 - **Margulan Baizhakyp** (mbaizhakyp@crimson.ua.edu): With a disclosed AI-assisted workflow (Claude Code), built the Milestone 3 deployment: the web build, the Docker image and compose setup, the CD pipeline to GitHub Pages and the live site, the web E2E test, and the metrics, AI-workflow record, risk/maintenance, retrospective documents and final report.
-- **Arda Alici** (aalici@crimson.ua.edu): _To be written by Arda (e.g. enabling branch protection and Pages on the official repo, review of PR #5/#6, demo)._
+- **Arda Alici** (aalici@crimson.ua.edu): Across the semester: in Milestone 0, created the repository and wrote the README project overview and roadmap. In Milestone 1, built venue check-in, the per-venue visibility toggle, the live "who's here" list over Realtime (including the refetch broadcast that makes hiding yourself update live) and the trigger-based double opt-in matching with live unmatch, and designed the dark-theme UI. In Milestone 2, with AI assistance (Claude Code), found and fixed the SEC-1 hidden-pin bypass (migration `…000010` with regression tests), made the integration tests exit in CI, and merged PRs #1–3. In Milestone 3, as repository owner, made the CI check required before merging into `main` and enabled GitHub Pages, so the official repository now deploys the live site.
 - **Karthik Gaur** (kgaur@crimson.ua.edu): _To be written by Karthik._
 
 ## License & Course Information
