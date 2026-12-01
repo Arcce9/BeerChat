@@ -1,0 +1,173 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>BeerChat — Project Milestone 3</title>
+<style>
+  @page { size: letter; margin: 20mm 17mm; }
+  * { box-sizing: border-box; }
+  body { font: 10.5pt/1.5 -apple-system, "Helvetica Neue", Arial, sans-serif; color: #1a1a1a; margin: 0; }
+  h1 { font-size: 24pt; letter-spacing: -0.5pt; margin: 0 0 4pt; }
+  h2 { font-size: 14.5pt; margin: 20pt 0 7pt; border-bottom: 2px solid #F2A93B; padding-bottom: 3pt; page-break-after: avoid; }
+  h3 { font-size: 11.5pt; margin: 12pt 0 4pt; page-break-after: avoid; }
+  p, li { margin: 3pt 0; }
+  ul { margin: 3pt 0; padding-left: 18pt; }
+  table { border-collapse: collapse; width: 100%; margin: 6pt 0; font-size: 9pt; page-break-inside: avoid; }
+  th, td { border: 1px solid #ccc; padding: 3pt 6pt; text-align: left; vertical-align: top; }
+  th { background: #faf3e3; }
+  code { font-family: ui-monospace, Menlo, monospace; font-size: 8.6pt; background: #f5f5f2; border-radius: 3px; padding: 1px 3px; }
+  pre { font-family: ui-monospace, Menlo, monospace; font-size: 8.4pt; background: #f5f5f2; padding: 7pt 9pt; border-radius: 4px; white-space: pre-wrap; page-break-inside: avoid; margin: 5pt 0; }
+  .cover { height: 90vh; display: flex; flex-direction: column; justify-content: center; }
+  .cover table { width: auto; margin-top: 16pt; font-size: 10.5pt; }
+  .cover td { border: none; padding: 2pt 14pt 2pt 0; }
+  .muted { color: #666; }
+  .pass { color: #1b7f3b; font-weight: 600; }
+  .fail { color: #b3261e; font-weight: 600; }
+  .pb { page-break-before: always; }
+  .callout { background: #faf3e3; border-left: 3px solid #F2A93B; padding: 5pt 9pt; margin: 6pt 0; }
+  .todo { background: #fff3b0; padding: 1pt 3pt; }
+  .shots { display: flex; gap: 6pt; justify-content: center; page-break-inside: avoid; margin: 6pt 0; }
+  .shots figure { margin: 0; flex: 1; text-align: center; }
+  .shots img { width: 100%; border: 1px solid #ddd; border-radius: 6px; }
+  .shots figcaption { font-size: 7.8pt; color: #555; margin-top: 2pt; line-height: 1.3; }
+  a { color: #a86a0c; text-decoration: none; }
+  .figure { margin: 8pt 0; text-align: center; page-break-inside: avoid; } .figure .cap { font-size: 8.5pt; color: #555; margin-top: 3pt; }
+</style>
+</head><body>
+<div class="cover">
+  <div style="font-size:38pt">🍺</div>
+  <h1>BeerChat</h1>
+  <p style="font-size:12.5pt" class="muted">Real-time, venue-level social presence with double opt-in meetups</p>
+  <p style="font-size:14pt; margin-top:14pt"><b>CS 415/515 Software Engineering — Project Milestone 3 (Deploy It) · Final report</b></p>
+  <table>
+    <tr><td>Team</td><td>Arda Alici (aalici@crimson.ua.edu) · Margulan Baizhakyp (mbaizhakyp@crimson.ua.edu) · Karthik Gaur (kgaur@crimson.ua.edu)</td></tr>
+    <tr><td>Live application</td><td><a href="https://mbaizhakyp.github.io/beer-chat/">https://mbaizhakyp.github.io/beer-chat/</a></td></tr>
+    <tr><td>Repository</td><td><a href="https://github.com/Arcce9/BeerChat">github.com/Arcce9/BeerChat</a></td></tr>
+    <tr><td>Version</td><td>tag <code>milestone-3</code> · release <code>v1.0</code> (previous: <code>v0.1.0</code> M1, <code>v0.2.0</code> M2)</td></tr>
+    <tr><td>Submitted</td><td>November 30, 2026</td></tr>
+  </table>
+</div>
+
+<h2>1 · Complete working application</h2>
+<p><b>Public URL:</b> <a href="https://mbaizhakyp.github.io/beer-chat/">https://mbaizhakyp.github.io/beer-chat/</a> — sign in with <code>ta.demo1@beerchat.dev</code> / <code>BeerChat-M1-demo1</code>. <b>Exact source version:</b> tag <code>v1.0</code> (same commit as <code>milestone-3</code>) on <code>main</code> of the repository.</p>
+<p>BeerChat ships on two targets from one codebase: the <b>iOS app</b> (full experience including the map, run in Expo Go) and the <b>web app</b> (deployed publicly; the map library is native-only, so the web version opens on the venue list that has existed since Milestone 1 as the map fallback). Both talk to the same hosted Supabase backend. The full loop works on both: sign up → profile → pin a venue → check in → see people ranked by shared interests → mutual "open to meet" → realtime chat that expires after 6 hours.</p>
+<div class="figure"><img src="../evidence/screens/web/live-venues.png" style="width:100%; border:1px solid #ddd; border-radius:6px"><div class="cap">Fig. 1 — The live public URL, signed in as the demo user: venues loaded from the production backend (captured by the automated web E2E test against the deployed site).</div></div>
+<div class="shots">
+  <figure><img src="../evidence/screens/iphone-17/02-map.png"><figcaption>iOS: map + venues</figcaption></figure>
+  <figure><img src="../evidence/screens/iphone-17/04-people-ranked.png"><figcaption>iOS: people ranked by shared interests</figcaption></figure>
+  <figure><img src="../evidence/screens/iphone-17/05-match.png"><figcaption>iOS: double opt-in match</figcaption></figure>
+  <figure><img src="../evidence/screens/iphone-17/06-chat.png"><figcaption>iOS: realtime chat with expiry</figcaption></figure>
+</div>
+
+<h2 class="pb">2 · Deployment: containers, CI and CD</h2>
+<table>
+<tr><th>Requirement</th><th>Implementation</th><th>Evidence</th></tr>
+<tr><td>Containerized services + working local setup</td><td><code>app/Dockerfile</code> (multi-stage: Node build → nginx, 78 MB image) and <code>docker-compose.yml</code>. <code>docker compose up --build</code> → http://localhost:8080.</td><td>Web E2E flow <code>e2e/03-web.yaml</code> passes against the container (sign in, venues from the live backend)</td></tr>
+<tr><td>Automated linting + testing on every PR</td><td><code>.github/workflows/ci.yml</code>: typecheck, ESLint, 55 unit/component tests with enforced coverage thresholds</td><td>Runs on every PR; integration tests run on <code>main</code></td></tr>
+<tr><td>CI that blocks merges when checks fail</td><td>The CI check fails the PR on any type error, lint error, failing test or coverage below the thresholds. In M3 it caught real problems: PR #5 failed at 79.1 % coverage and was fixed before merge.</td><td><span class="todo">Enforced blocking requires a branch-protection rule on <code>main</code> ("require status check: Typecheck, lint, unit tests + coverage") — only the repository owner can enable it; to be enabled by Arda before grading.</span></td></tr>
+<tr><td>CD pipeline that deploys</td><td><code>.github/workflows/deploy.yml</code>: every push to <code>main</code> runs the unit tests, exports the web build and deploys it to GitHub Pages</td><td>First deploy: success, 1 m 29 s (build 1 m 20 s, deploy 9 s)</td></tr>
+<tr><td>Live app at a public URL</td><td>GitHub Pages: <a href="https://mbaizhakyp.github.io/beer-chat/">mbaizhakyp.github.io/beer-chat</a></td><td>Fig. 1, captured by the E2E flow against the public URL</td></tr>
+</table>
+<p class="muted">Hosting note: the same deploy workflow is in the official repository; it also publishes there once its owner enables GitHub Pages (Settings → Pages → Source: GitHub Actions). Until then the live site is served from a team member's mirror of <code>main</code>.</p>
+
+<h2>3 · Reproducible local setup</h2>
+<pre>git clone git@github.com:Arcce9/BeerChat.git && cd BeerChat && git checkout v1.0
+
+# Option A — container (web build): needs Docker
+docker compose up --build                 # → http://localhost:8080
+
+# Option B — iOS app: needs macOS + Xcode 16+ (iOS Simulator), Node.js 20+
+cd app && npm install
+npm run seed:demo                          # sample data: Sam, Priya, Tom checked in at Houndstooth Sports Bar
+npx expo start                             # press i → iOS Simulator
+
+# Automated tests
+npm run typecheck && npx expo lint
+npm test                                   # 55 unit + component tests
+npm run test:coverage                      # coverage report + enforced thresholds
+npm run test:integration                   # 30 tests against the live backend
+npm run e2e                                # Maestro UI flows (brew install maestro)</pre>
+<table>
+<tr><th>Item</th><th>Details</th></tr>
+<tr><td>Environment</td><td><code>app/.env</code> (Supabase URL + publishable key — public by design, all data protected by Row Level Security) and <code>app/.env.test</code> are committed, so no configuration is needed; <code>app/.env.example</code> documents the variables.</td></tr>
+<tr><td>Database migrations &amp; seed data</td><td>10 ordered files in <code>supabase/migrations/</code>, all applied to the hosted database; <code>supabase link &amp;&amp; supabase db push</code> for a fresh project. Six venues are seeded by migration <code>…000002</code>; <code>npm run seed:demo</code> adds checked-in demo people.</td></tr>
+<tr><td>Demonstration accounts</td><td><code>ta.demo1@beerchat.dev</code> / <code>BeerChat-M1-demo1</code> (Alex — sign in as this one); <code>ta.demo2…4</code> (Sam, Priya, Tom), same password pattern.</td></tr>
+<tr><td>Expected behavior</td><td>Sign in → venue list/map → "I'm heading there" → "I'm here" + "Let people here see me" → people ranked by shared interests → "Open to meet?" is invisible to the other person until they also tap → both see "YOU BOTH SAID YES" → chat in real time; the chat disappears 6 h after the match or when either person withdraws.</td></tr>
+<tr><td>Known limitations</td><td>Web build has no map (venue list instead) · Android not verified · check-in is self-declared (no geofence) · presence uses Supabase Realtime (Socket.io service not built) · ranking uses exact shared interests (embeddings not built) · free-tier database pauses after ~1 week idle (allow 2–3 min to wake) · one integration test is intermittently flaky (1 failure in 5 runs).</td></tr>
+</table>
+
+<h2 class="pb">4 · Metrics report</h2>
+<p>Full report: <code>docs/METRICS.md</code>.</p>
+<h3>Coverage trend (unit + component)</h3>
+<table>
+<tr><th>Version</th><th>Tests</th><th>Statements</th><th>Branches</th><th>Functions</th><th>Lines</th></tr>
+<tr><td>v0.1.0 (M1)</td><td>0</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>v0.2.0 (M2)</td><td>54</td><td>83.7 %</td><td>77.9 %</td><td>83.0 %</td><td>84.9 %</td></tr>
+<tr><td>v1.0 (M3)</td><td>55</td><td>83.9 %</td><td>77.9 %</td><td>83.3 %</td><td>85.1 %</td></tr>
+</table>
+<p>Integration tests: 0 → 23 → 30. On the final code the integration suite passed 30/30 in 4 of 5 consecutive runs (one intermittent failure, network-timing dependent).</p>
+<h3>Code-quality indicators</h3>
+<table>
+<tr><th>Indicator</th><th>v1.0</th></tr>
+<tr><td>TypeScript strict errors · ESLint errors / warnings</td><td>0 · 0 / 2 (reviewed, intentional)</td></tr>
+<tr><td>CI runs on the official repository</td><td>12 succeeded · 4 failed · 1 cancelled — each failure was fixed before merge</td></tr>
+<tr><td>App source / test source</td><td>1,987 / 975 lines (ratio ≈ 0.49)</td></tr>
+</table>
+<h3>Deployment frequency</h3>
+<p>CD was introduced in Milestone 3, so this is a baseline: 0 deployments in M0–M2 (local runs only); in M3 every merge to <code>main</code> deploys automatically, with a merge-to-live lead time of about 1.5 minutes. The deploy run history on GitHub is the live count.</p>
+
+<h2>5 · AI-assisted workflow (disclosed) and record</h2>
+<p>The project was built with an AI coding assistant (Anthropic's Claude via Claude Code) as a pair programmer; a team member ran, reviewed and committed every change, and AI-assisted commits carry a <code>Co-Authored-By: Claude …</code> trailer. <b>Disclosed feature: the Milestone 3 web deployment (PR #5).</b> Full record: <code>docs/AI-WORKFLOW.md</code>.</p>
+<table>
+<tr><th>AI proposal</th><th>Decision</th><th>Why</th></tr>
+<tr><td>Deploy on Vercel + Expo EAS</td><td class="fail">Rejected</td><td>No account signed in on the team machine; GitHub (already authenticated) was enough</td></tr>
+<tr><td>GitHub Pages via Actions</td><td class="pass">Accepted</td><td>Free; the deploy job is also the CD pipeline</td></tr>
+<tr><td>Pre-rendered static web export</td><td class="fail">Rejected after testing</td><td>Crashed: pre-rendering runs in Node, where session storage doesn't exist</td></tr>
+<tr><td>Single-page export + web map stub; web opens on the venue list</td><td class="pass">Accepted</td><td>Builds cleanly; reuses the M1 list fallback</td></tr>
+<tr><td>Containerize a new Socket.io presence server</td><td class="fail">Rejected (scope)</td><td>Not needed for the requirement; the web app is the containerized service</td></tr>
+<tr><td>Merge at 79.1 % coverage</td><td class="fail">Rejected by CI</td><td>Wrote the missing test instead of lowering the gate</td></tr>
+<tr><td>"The page loads" as proof</td><td>Edited</td><td>Required an automated browser test that signs in and loads real data, against the container and the public URL</td></tr>
+</table>
+<p>Semester-wide: an AI refactor was reverted after it made the app worse in use; an access-rule gap missed by the AI (SEC-1 hidden-pin bypass) was caught in a teammate's review; many AI-written tests were edited to match reality.</p>
+
+<h2 class="pb">6 · Risk register and maintenance plan</h2>
+<p>Full version: <code>docs/RISKS-MAINTENANCE.md</code>.</p>
+<table>
+<tr><th>Risk</th><th>L / I</th><th>Mitigation / next action</th></tr>
+<tr><td>Free-tier Supabase pauses when idle</td><td>High / High</td><td>Documented; wake before demos; upgrade or keep-alive if kept live</td></tr>
+<tr><td>Self-declared check-in enables venue-hopping</td><td>Med / High</td><td>Viewer must be checked in and visible (SEC-1 + <code>…000010</code>); next: geofence + rate limit</td></tr>
+<tr><td><code>main</code> not branch-protected</td><td>Med / Med</td><td>Merge-on-green convention; owner to enable required check</td></tr>
+<tr><td>Official repo Pages not enabled</td><td>Med / Med</td><td>Same workflow runs on the mirror; owner to enable Pages</td></tr>
+<tr><td>Flaky integration test</td><td>Med / Low</td><td>Not a merge gate; identify and add settle/retry</td></tr>
+<tr><td>Email confirmation disabled (demo)</td><td>High / Med</td><td>RLS limits exposure; re-enable before real users</td></tr>
+<tr><td>Dependency drift (Expo / RN)</td><td>Med / Med</td><td>Lockfile, <code>npm ci</code>, monthly <code>expo install --check</code></td></tr>
+<tr><td>No abuse reporting / blocking</td><td>Med / Med</td><td>Double opt-in, 6 h expiry; add report/block before launch</td></tr>
+</table>
+<p><b>Maintenance:</b> every change through a PR with green CI; merging deploys automatically. Database changes are new migrations only, followed by the integration suite. Monthly dependency and <code>npm audit</code> review. Rollback: re-run the deploy on the last good commit or revert the merge; database forward-fixes only. Every bug is logged in <code>docs/BUGLOG.md</code>.</p>
+
+<h2>7 · Live demonstration plan</h2>
+<table>
+<tr><th>#</th><th>Show</th><th>Concept</th></tr>
+<tr><td>1</td><td>Open the public URL, sign in as Alex, venue list loads</td><td>Deployment, auth</td></tr>
+<tr><td>2</td><td>Push a small change → CI on the PR → merge → deploy run → change live</td><td>CI/CD</td></tr>
+<tr><td>3</td><td>iOS Simulator: check in visibly, ranked people list</td><td>Presence, BC-08, RLS privacy</td></tr>
+<tr><td>4</td><td><code>seed-demo.mjs sam-says-yes</code> → "Open to meet?" → match → chat with expiry time</td><td>Double opt-in, realtime, BC-10</td></tr>
+<tr><td>5</td><td><code>npm run test:integration</code> including SEC-1…3</td><td>Testing, security</td></tr>
+<tr><td>6</td><td><code>docker compose up --build</code> → localhost:8080</td><td>Containers, reproducibility</td></tr>
+</table>
+
+<h2 class="pb">8 · Semester retrospective</h2>
+<p>Full version: <code>docs/RETROSPECTIVE.md</code>.</p>
+<table>
+<tr><th>Milestone</th><th>Delivered</th></tr>
+<tr><td>M0 Propose</td><td>Proposal, backlog, architecture, repository</td></tr>
+<tr><td>M1 Build</td><td>End-to-end MVP: accounts, map, check-in, live presence, double opt-in, realtime chat</td></tr>
+<tr><td>M2 Test</td><td>Ranking, chat expiry, 4 levels of tests, CI, 3 security fixes + follow-up</td></tr>
+<tr><td>M3 Deploy</td><td>Public web deployment, CD, containers, metrics, AI record, risk/maintenance, v1.0</td></tr>
+</table>
+<p><b>Went well:</b> a runnable app at every milestone; privacy enforced in the database; tests at every level found real bugs; everything on free tiers. <b>Went badly:</b> most work happened on the one team member's Mac, so git history under-represents individual work; Socket.io and embedding ranking were promised, deferred and finally dropped instead of being re-scoped early; milestones were packaged on due dates; the free-tier database paused repeatedly. <b>Next time:</b> per-person branches from day one, threat-model before writing access rules, CI/CD in week one, re-scope at every milestone.</p>
+
+<h2>9 · Final contribution statements</h2>
+<table>
+<tr><th>Member</th><th>Contribution</th></tr>
+<tr><td><b>Margulan Baizhakyp</b></td><td>Across the semester, with a disclosed AI-assisted workflow (Claude Code; AI commits carry a <code>Co-Authored-By</code> trailer): the Supabase backend, migrations and Row Level Security, the realtime chat, the Milestone 2 features, tests, CI and security fixes, and in Milestone 3 the web build, Docker setup, CD pipeline and live deployment, the web E2E test, and the metrics, AI-workflow, risk/maintenance and retrospective documents and this report.</td></tr>
+<tr><td><b>Arda Alici</b></td><td><span class="todo">[To be written by Arda — his own semester and Milestone 3 contribution, e.g. enabling branch protection and Pages on the official repository, reviews, demo.]</span></td></tr>
+<tr><td><b>Karthik Gaur</b></td><td><span class="todo">[To be written by Karthik — his own semester and Milestone 3 contribution.]</span></td></tr>
+</table>
+</body></html>
