@@ -1,0 +1,22 @@
+# E2E (Maestro, web): the containerized web build signs in and loads venues from the live backend.
+# Prereq: docker compose up --build (serves http://localhost:8080).
+url: http://localhost:8080
+---
+- launchApp
+- extendedWaitUntil:
+    visible: "Pin the bar.*"
+    timeout: 30000
+- tapOn:
+    below: "Email"
+    index: 0
+- inputText: "ta.demo1@beerchat.dev"
+- tapOn:
+    below: "Password"
+    index: 0
+- inputText: "BeerChat-M1-demo1"
+- tapOn: "Sign in"
+- extendedWaitUntil:
+    visible: "Venues"
+    timeout: 30000
+- assertVisible: "Houndstooth Sports Bar"
+- takeScreenshot: web-venues
