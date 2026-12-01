@@ -6,8 +6,8 @@
 |---|---|---|---|---|---|
 | R1 | Supabase free tier pauses after ~1 week idle → app shows network errors | High | High (app unusable) | Documented in README; resume takes 2–3 min | Check the dashboard before any demo/grading; upgrade or schedule a keep-alive ping if the app is kept live |
 | R2 | Self-declared check-in: a script can move a visible pin between venues to see who is there | Medium | High (location privacy) | SEC-1 + `…000010` require being checked in *and* visible; venue counts are anonymous | Geofenced check-in and rate-limiting pin changes (next release) |
-| R3 | `main` not branch-protected → a failing change can be merged | Medium | Medium | CI runs on every PR; team convention is merge-on-green | Repo owner enables a branch rule requiring the CI check |
-| R4 | Official repo's GitHub Pages not enabled → live site served from a team member's personal repo | Medium | Medium | Same workflow runs in both repos | Repo owner enables Pages (Source: GitHub Actions); then the official URL is primary |
+| R3 | `main` not branch-protected → a failing change can be merged | Medium | Medium | CI runs on every PR; team convention is merge-on-green | **Resolved:** branch protection requires the CI check (admins can still bypass) |
+| R4 | Official repo's GitHub Pages not enabled → live site served from a team member's personal repo | Medium | Medium | Same workflow runs in both repos | **Resolved:** Pages enabled; https://arcce9.github.io/BeerChat/ is primary, the personal repo is a mirror |
 | R5 | Flaky integration test (1 failure in 5 runs, network-timing dependent) | Medium | Low | Suite is not a merge gate; re-run confirms | Identify the test and add a retry/longer settle window |
 | R6 | Email confirmation disabled for the demo → fake accounts | High | Medium | Documented; RLS limits what any account can see | Re-enable confirmation and raise password minimum before real users |
 | R7 | Dependency drift (Expo SDK, React Native) | Medium | Medium | Lockfile + `npm ci` in CI and Docker | Run `npx expo install --check` each SDK release |

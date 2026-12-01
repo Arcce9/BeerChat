@@ -38,7 +38,7 @@
   <p style="font-size:14pt; margin-top:14pt"><b>CS 415/515 Software Engineering — Project Milestone 3 (Deploy It) · Final report</b></p>
   <table>
     <tr><td>Team</td><td>Arda Alici (aalici@crimson.ua.edu) · Margulan Baizhakyp (mbaizhakyp@crimson.ua.edu) · Karthik Gaur (kgaur@crimson.ua.edu)</td></tr>
-    <tr><td>Live application</td><td><a href="https://mbaizhakyp.github.io/beer-chat/">https://mbaizhakyp.github.io/beer-chat/</a></td></tr>
+    <tr><td>Live application</td><td><a href="https://arcce9.github.io/BeerChat/">https://arcce9.github.io/BeerChat/</a> (mirror: <a href="https://mbaizhakyp.github.io/beer-chat/">https://mbaizhakyp.github.io/beer-chat/</a>)</td></tr>
     <tr><td>Repository</td><td><a href="https://github.com/Arcce9/BeerChat">github.com/Arcce9/BeerChat</a></td></tr>
     <tr><td>Version</td><td>tag <code>milestone-3</code> · release <code>v1.0</code> (previous: <code>v0.1.0</code> M1, <code>v0.2.0</code> M2)</td></tr>
     <tr><td>Video walkthrough</td><td><a href="https://github.com/Arcce9/BeerChat/releases/download/v1.0/BeerChat-demo.mp4">BeerChat-demo.mp4</a> (1 min 32 s, narrated, attached to the v1.0 release)</td></tr>
@@ -47,7 +47,7 @@
 </div>
 
 <h2>1 · Complete working application</h2>
-<p><b>Public URL:</b> <a href="https://mbaizhakyp.github.io/beer-chat/">https://mbaizhakyp.github.io/beer-chat/</a> — sign in with <code>ta.demo1@beerchat.dev</code> / <code>BeerChat-M1-demo1</code>. <b>Exact source version:</b> tag <code>v1.0</code> (same commit as <code>milestone-3</code>) on <code>main</code> of the repository.</p>
+<p><b>Public URL:</b> <a href="https://arcce9.github.io/BeerChat/">https://arcce9.github.io/BeerChat/</a> — sign in with <code>ta.demo1@beerchat.dev</code> / <code>BeerChat-M1-demo1</code>. <b>Exact source version:</b> tag <code>v1.0</code> (same commit as <code>milestone-3</code>) on <code>main</code> of the repository.</p>
 <p>BeerChat ships on two targets from one codebase: the <b>iOS app</b> (full experience including the map, run in Expo Go) and the <b>web app</b> (deployed publicly; the map library is native-only, so the web version opens on the venue list that has existed since Milestone 1 as the map fallback). Both talk to the same hosted Supabase backend. The full loop works on both: sign up → profile → pin a venue → check in → see people ranked by shared interests → mutual "open to meet" → realtime chat that expires after 6 hours.</p>
 <div class="figure"><img src="../evidence/screens/web/live-venues.png" style="width:100%; border:1px solid #ddd; border-radius:6px"><div class="cap">Fig. 1 — The live public URL, signed in as the demo user: venues loaded from the production backend (captured by the automated web E2E test against the deployed site).</div></div>
 <div class="shots">
@@ -132,11 +132,11 @@ flowchart LR
 <tr><th>Requirement</th><th>Implementation</th><th>Evidence</th></tr>
 <tr><td>Containerized services + working local setup</td><td><code>app/Dockerfile</code> (multi-stage: Node build → nginx, 78 MB image) and <code>docker-compose.yml</code>. <code>docker compose up --build</code> → http://localhost:8080.</td><td>Web E2E flow <code>e2e/03-web.yaml</code> passes against the container (sign in, venues from the live backend)</td></tr>
 <tr><td>Automated linting + testing on every PR</td><td><code>.github/workflows/ci.yml</code>: typecheck, ESLint, 55 unit/component tests with enforced coverage thresholds</td><td>Runs on every PR; integration tests run on <code>main</code></td></tr>
-<tr><td>CI that blocks merges when checks fail</td><td>The CI check fails the PR on any type error, lint error, failing test or coverage below the thresholds. In M3 it caught real problems: PR #5 failed at 79.1 % coverage and was fixed before merge.</td><td><span class="todo">Enforced blocking requires a branch-protection rule on <code>main</code> ("require status check: Typecheck, lint, unit tests + coverage") — only the repository owner can enable it; to be enabled by Arda before grading.</span></td></tr>
+<tr><td>CI that blocks merges when checks fail</td><td>The CI check fails the PR on any type error, lint error, failing test or coverage below the thresholds. In M3 it caught real problems: PR #5 failed at 79.1 % coverage and was fixed before merge.</td><td class="pass">Enforced: branch protection on <code>main</code> requires the "Typecheck, lint, unit tests + coverage" check to pass before merging</td></tr>
 <tr><td>CD pipeline that deploys</td><td><code>.github/workflows/deploy.yml</code>: every push to <code>main</code> runs the unit tests, exports the web build and deploys it to GitHub Pages</td><td>First deploy: success, 1 m 29 s (build 1 m 20 s, deploy 9 s)</td></tr>
-<tr><td>Live app at a public URL</td><td>GitHub Pages: <a href="https://mbaizhakyp.github.io/beer-chat/">mbaizhakyp.github.io/beer-chat</a></td><td>Fig. 1, captured by the E2E flow against the public URL</td></tr>
+<tr><td>Live app at a public URL</td><td>GitHub Pages: <a href="https://arcce9.github.io/BeerChat/">arcce9.github.io/BeerChat</a></td><td>Fig. 1, captured by the E2E flow against the public URL</td></tr>
 </table>
-<p class="muted">Hosting note: the same deploy workflow is in the official repository; it also publishes there once its owner enables GitHub Pages (Settings → Pages → Source: GitHub Actions). Until then the live site is served from a team member's mirror of <code>main</code>.</p>
+<p class="muted">The official repository deploys to <a href="https://arcce9.github.io/BeerChat/">arcce9.github.io/BeerChat</a> on every push to <code>main</code>; the same workflow also publishes a mirror at <a href="https://mbaizhakyp.github.io/beer-chat/">mbaizhakyp.github.io/beer-chat</a>.</p>
 
 <h2>7 · Reproducible local setup</h2>
 <pre>git clone git@github.com:Arcce9/BeerChat.git && cd BeerChat && git checkout v1.0
@@ -204,8 +204,6 @@ npm run e2e                                # Maestro UI flows (brew install maes
 <tr><th>Risk</th><th>L / I</th><th>Mitigation / next action</th></tr>
 <tr><td>Free-tier Supabase pauses when idle</td><td>High / High</td><td>Documented; wake before demos; upgrade or keep-alive if kept live</td></tr>
 <tr><td>Self-declared check-in enables venue-hopping</td><td>Med / High</td><td>Viewer must be checked in and visible (SEC-1 + <code>…000010</code>); next: geofence + rate limit</td></tr>
-<tr><td><code>main</code> not branch-protected</td><td>Med / Med</td><td>Merge-on-green convention; owner to enable required check</td></tr>
-<tr><td>Official repo Pages not enabled</td><td>Med / Med</td><td>Same workflow runs on the mirror; owner to enable Pages</td></tr>
 <tr><td>Flaky integration test</td><td>Med / Low</td><td>Not a merge gate; identify and add settle/retry</td></tr>
 <tr><td>Email confirmation disabled (demo)</td><td>High / Med</td><td>RLS limits exposure; re-enable before real users</td></tr>
 <tr><td>Dependency drift (Expo / RN)</td><td>Med / Med</td><td>Lockfile, <code>npm ci</code>, monthly <code>expo install --check</code></td></tr>
@@ -231,7 +229,7 @@ npm run e2e                                # Maestro UI flows (brew install maes
 <table>
 <tr><th>Member</th><th>Contribution</th></tr>
 <tr><td><b>Margulan Baizhakyp</b></td><td>Across the semester, with a disclosed AI-assisted workflow (Claude Code; AI commits carry a <code>Co-Authored-By</code> trailer): the Supabase backend, migrations and Row Level Security, the realtime chat, the Milestone 2 features, tests, CI and security fixes, and in Milestone 3 the web build, Docker setup, CD pipeline and live deployment, the web E2E test, and the metrics, AI-workflow, risk/maintenance and retrospective documents and this report.</td></tr>
-<tr><td><b>Arda Alici</b></td><td><span class="todo">[To be written by Arda — his own semester and Milestone 3 contribution, e.g. enabling branch protection and Pages on the official repository, reviews, demo.]</span></td></tr>
+<tr><td><b>Arda Alici</b></td><td><span class="todo">[To be written by Arda — his own semester and Milestone 3 contribution, e.g. enabling branch protection and GitHub Pages on the official repository.]</span></td></tr>
 <tr><td><b>Karthik Gaur</b></td><td><span class="todo">[To be written by Karthik — his own semester and Milestone 3 contribution.]</span></td></tr>
 </table>
 <script>mermaid.initialize({ startOnLoad: true, theme: "neutral" });</script>
