@@ -1,0 +1,124 @@
+# Clean-clone check of v1.0 (commit 5c2c3d6) on a second machine, recorded 2026-12-01 04:00 UTC (Nov 30, 10 PM Central)
+# Machine: Windows 11, Git Bash, Node v22.14.0, npm 10.9.2. Fresh clone into an empty folder, then git checkout v1.0.
+# Integration tests ran against the live Supabase project. Everything below is unedited command output, except that the local folder path is removed.
+# Not run: docker compose up --build (WSL had no network on this laptop), npm run e2e (needs macOS and Maestro), npm run seed:demo and npx expo start (iOS).
+# Note: git clone git@github.com:Arcce9/BeerChat.git failed on this machine (no SSH key on GitHub). git clone https://github.com/Arcce9/BeerChat.git worked.
+
+$ cd app && npm install        # exit 0, 102 s
+added 1092 packages, and audited 1093 packages in 2m
+184 packages are looking for funding
+17 vulnerabilities (10 moderate, 6 high, 1 critical)
+
+$ npm run typecheck            # exit 0
+> app@1.0.0 typecheck
+> tsc --noEmit
+
+$ npx expo lint                # exit 0
+env: load .env
+env: export EXPO_PUBLIC_SUPABASE_ANON_KEY EXPO_PUBLIC_SUPABASE_URL
+
+app\src\components\MapHome.tsx
+  150:6  warning  React Hook useEffect has a missing dependency: 'buildMatch'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+  187:6  warning  React Hook useEffect has a missing dependency: 'buildMatch'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+✖ 2 problems (0 errors, 2 warnings)
+
+$ npm test                     # exit 0
+> app@1.0.0 test
+> jest --selectProjects unit
+
+Running one project: unit
+PASS unit __tests__/unit/logic.test.ts (7.045 s)
+PASS unit __tests__/unit/VenueMap.web.test.tsx (9.079 s)
+PASS unit __tests__/unit/MatchScreen.test.tsx (11.812 s)
+PASS unit __tests__/unit/MapHome.test.tsx (19.583 s)
+PASS unit __tests__/unit/PeopleHere.test.tsx (19.727 s)
+PASS unit __tests__/unit/ChatScreen.test.tsx (19.896 s)
+
+Test Suites: 6 passed, 6 total
+Tests:       55 passed, 55 total
+Snapshots:   0 total
+Time:        26.334 s
+Ran all test suites.
+
+$ npm run test:coverage        # exit 0
+> app@1.0.0 test:coverage
+> jest --selectProjects unit --coverage
+
+Running one project: unit
+PASS unit __tests__/unit/logic.test.ts (6.821 s)
+PASS unit __tests__/unit/VenueMap.web.test.tsx (7.89 s)
+PASS unit __tests__/unit/MatchScreen.test.tsx (8.723 s)
+PASS unit __tests__/unit/PeopleHere.test.tsx (10.409 s)
+PASS unit __tests__/unit/ChatScreen.test.tsx (10.732 s)
+PASS unit __tests__/unit/MapHome.test.tsx (11.817 s)
+-------------------|---------|----------|---------|---------|-------------------------------------------------------------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s
+-------------------|---------|----------|---------|---------|-------------------------------------------------------------------------
+All files          |   83.89 |    77.89 |   83.33 |   85.06 |
+ components        |   80.45 |    74.19 |      80 |   82.17 |
+  ChatScreen.tsx   |    93.1 |    83.33 |     100 |    92.3 | 71-72
+  MapHome.tsx      |   76.55 |    70.96 |   70.83 |    79.1 | 101-103,162-179,210-211,227-228,240-241,256-257,295,318,409,440,454-469
+  MatchScreen.tsx  |     100 |      100 |     100 |     100 |
+  PeopleHere.tsx   |   82.05 |    73.52 |   92.85 |   83.33 | 72-77
+  VenueMap.tsx     |       0 |        0 |       0 |       0 |
+  VenueMap.web.tsx |     100 |      100 |     100 |     100 |
+ lib               |     100 |    94.28 |     100 |     100 |
+  logic.ts         |     100 |    94.28 |     100 |     100 | 34
+-------------------|---------|----------|---------|---------|-------------------------------------------------------------------------
+
+=============================== Coverage summary ===============================
+Statements   : 83.89% ( 224/267 )
+Branches     : 77.89% ( 148/190 )
+Functions    : 83.33% ( 75/90 )
+Lines        : 85.06% ( 205/241 )
+================================================================================
+
+Test Suites: 6 passed, 6 total
+Tests:       55 passed, 55 total
+Snapshots:   0 total
+Time:        15.936 s, estimated 20 s
+Ran all test suites.
+
+$ npm run test:integration     # exit 0
+> app@1.0.0 test:integration
+> jest --selectProjects integration --runInBand --forceExit
+
+Running one project: integration
+PASS integration __tests__/integration/flows.test.ts (14.935 s)
+PASS integration __tests__/integration/security.test.ts (5.464 s)
+
+Test Suites: 2 passed, 2 total
+Tests:       30 passed, 30 total
+Snapshots:   0 total
+Time:        20.63 s
+Ran all test suites.
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?
+
+$ npx expo export --platform web   # exit 0, 37 s (the build step the Dockerfile runs)
+env: load .env
+env: export EXPO_PUBLIC_SUPABASE_ANON_KEY EXPO_PUBLIC_SUPABASE_URL
+Using src/app as the root directory for Expo Router.
+React Compiler enabled
+Starting Metro Bundler
+Web Bundled 23075ms node_modules\expo-router\entry.js (831 modules)
+› Assets (18):
+node_modules\expo-router\assets\arrow_down.017bc6ba3fc25503e5eb5e53826d48a8.png (9.5KB)
+node_modules\expo-router\assets\error.d1ea1496f9057eb392d5bbf3732a61b7.png (469B)
+node_modules\expo-router\assets\file.19eeb73b9593a38f8e9f418337fc7d10.png (138B)
+node_modules\expo-router\assets\forward.d8b800c443b8972542883e0b9de2bdc6.png (188B)
+node_modules\expo-router\assets\pkg.ab19f4cbc543357183a20571f68380a3.png (364B)
+node_modules\expo-router\assets\react-navigation\elements\back-icon-mask.0a328cd9c1afd0afe8e3b1ec5165b1b4.png (653B)
+node_modules\expo-router\assets\react-navigation\elements\back-icon.35ba0eaec5a4f5ed12ca16fabeae451d.png (207B)
+node_modules\expo-router\assets\react-navigation\elements\clear-icon.c94f6478e7ae0cdd9f15de1fcb9e5e55.png (4 variations | 425B)
+node_modules\expo-router\assets\react-navigation\elements\close-icon.808e1b1b9b53114ec2838071a7e6daa7.png (4 variations | 235B)
+node_modules\expo-router\assets\react-navigation\elements\search-icon.286d67d3f74808a60a78d3ebf1a5fb57.png (928B)
+node_modules\expo-router\assets\sitemap.412dd9275b6b48ad28f5e3d81bb1f626.png (465B)
+node_modules\expo-router\assets\unmatched.20e71bdf79e3a97bf55fd9e164041578.png (4.8KB)
+› web bundles (1):
+_expo/static/js/web/entry-e017411e77322a45ac29c41a7665d6cc.js (1.4MB)
+› Files (3):
+favicon.ico (15KB)
+index.html (1.2KB)
+metadata.json (49B)
+Exported: dist
